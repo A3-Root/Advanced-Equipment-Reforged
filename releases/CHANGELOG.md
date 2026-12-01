@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+### Added
+- Experimental gamepad compliant cursor in the computer menu
+
+### Changed
+- Closing the platform keyboard on a gamepad confirms the field, so sign in and terminal commands work on console.
+- With a gamepad, text fields enter write mode only when selected.
+
 ## 1.0.0
 
 ### Added

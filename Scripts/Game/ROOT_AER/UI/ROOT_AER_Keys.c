@@ -12,4 +12,14 @@ class ROOT_AER_Keys
 		s_mDown.Set(key, down);
 		return down && !was;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Enter held, or gamepad input active: closing the platform keyboard confirms the edit box.
+	static bool Enter()
+	{
+		if (Debug.KeyState(KeyCode.KC_RETURN) != 0 || Debug.KeyState(KeyCode.KC_NUMPADENTER) != 0)
+			return true;
+
+		return ROOT_AER_PadCursor.IsPadInput();
+	}
 }

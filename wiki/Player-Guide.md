@@ -70,6 +70,12 @@ Sign in, then use the start menu, desktop icons or the taskbar. The search box f
 quick panel with network, power, storage, theme, window size and power buttons. F11 or the Size button changes the
 window size. See [Desktop](Systems/Desktop.md).
 
+## Gamepad
+
+A cursor shows while the gamepad is in use. Directional input moves it, Select clicks (twice for a double click),
+Back goes back or closes, vertical scroll scrolls. Selecting a text field opens the platform keyboard; closing it
+confirms the field (sign in, terminal command).
+
 ## Intel
 
 Encrypted files decrypt with `crypto` (key known) or `crack` (key unknown). Locked files open with

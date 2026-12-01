@@ -136,6 +136,13 @@ class ROOT_AER_WidgetHandler : ScriptedWidgetEventHandler
 		}
 
 		Tint(w, 0.12);
+		return Click(w, button) || handled;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Raises the click, and the double click for a second left click within DOUBLE_CLICK_MS.
+	protected bool Click(Widget w, int button)
+	{
 		if (m_bButton)
 			SCR_UISoundEntity.SoundEvent(SCR_SoundEvent.CLICK);
 
@@ -157,11 +164,38 @@ class ROOT_AER_WidgetHandler : ScriptedWidgetEventHandler
 
 		// The listener may remove this widget; only the saved id is used after these calls.
 		ROOT_AER_UiListener listener = m_Listener;
-		handled = listener.OnUiClick(w, id, button) || handled;
+		bool handled = listener.OnUiClick(w, id, button);
 		if (doubleClick)
 			handled = listener.OnUiDoubleClick(w, id) || handled;
 
 		return handled;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Left press and release from the gamepad cursor (ROOT_AER_PadCursor).
+	bool PadClick(Widget w)
+	{
+		if (!w || !m_Listener)
+			return false;
+
+		ROOT_AER_UiListener listener = m_Listener;
+		int id = w.GetUserID();
+		bool handled = listener.OnUiMouseDown(w, id, 0);
+		handled = listener.OnUiMouseUp(w, id, 0) || handled;
+		if (!m_Listener)
+			return handled;
+
+		return Click(w, 0) || handled;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Wheel step from the gamepad cursor (ROOT_AER_PadCursor).
+	bool PadWheel(Widget w, int wheel)
+	{
+		if (!w || !m_Listener)
+			return false;
+
+		return m_Listener.OnUiWheel(w, w.GetUserID(), wheel);
 	}
 
 	//------------------------------------------------------------------------------------------------

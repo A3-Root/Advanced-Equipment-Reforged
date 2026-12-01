@@ -1,10 +1,11 @@
-//! Full-screen menu of a computer session: terminal view, desktop view, Snake overlay.
+//! Full-screen menu of a computer session: terminal view, desktop view, Snake overlay, gamepad cursor.
 class ROOT_AER_ComputerMenu : ChimeraMenuBase
 {
 	protected Widget m_wRoot;
 	protected ref ROOT_AER_TerminalView m_Terminal;
 	protected ref ROOT_AER_DesktopView m_Desktop;
 	protected ref ROOT_AER_SnakeView m_Snake;
+	protected ref ROOT_AER_PadCursor m_PadCursor;
 	protected bool m_bClosedByServer;
 
 	//------------------------------------------------------------------------------------------------
@@ -29,6 +30,10 @@ class ROOT_AER_ComputerMenu : ChimeraMenuBase
 	override void OnMenuClose()
 	{
 		GetGame().GetInputManager().RemoveActionListener("MenuBack", EActionTrigger.DOWN, OnBack);
+		if (m_PadCursor)
+			m_PadCursor.Destroy();
+
+		m_PadCursor = null;
 		StopSnake();
 		if (m_Desktop)
 			m_Desktop.Destroy();
@@ -68,6 +73,9 @@ class ROOT_AER_ComputerMenu : ChimeraMenuBase
 	override void OnMenuUpdate(float tDelta)
 	{
 		super.OnMenuUpdate(tDelta);
+		if (m_PadCursor)
+			m_PadCursor.Update(tDelta);
+
 		if (m_Snake)
 		{
 			m_Snake.Update(tDelta);
@@ -94,6 +102,10 @@ class ROOT_AER_ComputerMenu : ChimeraMenuBase
 		m_Terminal = new ROOT_AER_TerminalView(m_wRoot);
 		m_Desktop = new ROOT_AER_DesktopView(m_wRoot);
 		ShowMode(ROOT_AER_Client.Get().m_iMode);
+		if (m_PadCursor)
+			m_PadCursor.Attach(m_wRoot);
+		else
+			m_PadCursor = new ROOT_AER_PadCursor(m_wRoot);
 	}
 
 	//------------------------------------------------------------------------------------------------

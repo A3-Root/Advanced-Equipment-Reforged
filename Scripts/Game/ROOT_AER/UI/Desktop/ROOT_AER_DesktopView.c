@@ -2295,7 +2295,9 @@ class ROOT_AER_DesktopView : ROOT_AER_GuiReplyHandler
 			return;
 
 		GetGame().GetWorkspace().SetFocusedWidget(e);
-		e.ActivateWriteMode();
+		// Gamepad: write mode opens the platform keyboard, so it starts only when the field is selected.
+		if (!ROOT_AER_PadCursor.IsPadInput())
+			e.ActivateWriteMode();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2595,7 +2597,7 @@ class ROOT_AER_DesktopView : ROOT_AER_GuiReplyHandler
 			return false;
 
 		// Write mode also ends on a click elsewhere or Tab: only Enter moves on or signs in.
-		bool enter = Debug.KeyState(KeyCode.KC_RETURN) != 0 || Debug.KeyState(KeyCode.KC_NUMPADENTER) != 0;
+		bool enter = ROOT_AER_Keys.Enter();
 		if (id == ID_USER && m_wPass)
 		{
 			if (enter)

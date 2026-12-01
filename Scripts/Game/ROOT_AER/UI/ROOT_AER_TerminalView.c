@@ -148,7 +148,9 @@ class ROOT_AER_TerminalView : ROOT_AER_UiListener
 			return;
 
 		GetGame().GetWorkspace().SetFocusedWidget(m_wInput);
-		m_wInput.ActivateWriteMode();
+		// Gamepad: write mode opens the platform keyboard, so it starts only when the input is selected.
+		if (!ROOT_AER_PadCursor.IsPadInput())
+			m_wInput.ActivateWriteMode();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -361,7 +363,7 @@ class ROOT_AER_TerminalView : ROOT_AER_UiListener
 				return false;
 
 			// Write mode ends without Enter when the box is refocused after a prompt: no empty line then.
-			bool enter = Debug.KeyState(KeyCode.KC_RETURN) != 0 || Debug.KeyState(KeyCode.KC_NUMPADENTER) != 0;
+			bool enter = ROOT_AER_Keys.Enter();
 			if (m_wInput && m_wInput.GetText().IsEmpty() && (m_fSincePrompt < 0.6 || !enter))
 				return true;
 
